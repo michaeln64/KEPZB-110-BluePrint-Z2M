@@ -1,6 +1,6 @@
 blueprint:
   name: PIN-Keypad KEPZB-110 for Zigbee2MQTT
-  description: "This Blueprint allows the synchronisation of an alarm control panel with a Zigbee2MQTT keypad. This means that the status of the alarm control panel is transmitted to the keypad and vice versa. Additionally, you can set a custom action for four wrong PINs. This way you can perform actions by entering specific wrong PINs. Includes full support for Night Mode."  
+  description: "This Blueprint allows the synchronisation of an alarm control panel with a Zigbee2MQTT keypad. This means that the status of the alarm control panel is transmitted to the keypad and vice versa. Additionally, you can set a custom action for four wrong PINs. This way you can perform actions by entering specific wrong PINs. Includes full support for Night Mode."
   domain: automation
   input:
     z2m_keypad_path:
@@ -124,7 +124,7 @@ variables:
   pin_var: !input 'pin'
   pin_var_cust1: !input 'custpin1'
   pin_var_cust2: !input 'custpin2'
-  pin_var_cust3: ! input 'custpin3'
+  pin_var_cust3: !input 'custpin3'
   pin_var_cust4: !input 'custpin4'
 
 trigger:
@@ -137,7 +137,7 @@ trigger:
     to: armed_home
     id: panel_armed_home
   - platform: state
-    entity_id: ! input 'control_panel'
+    entity_id: !input 'control_panel'
     to: armed_away
     id: panel_armed_away
   - platform: state
@@ -145,7 +145,7 @@ trigger:
     to: armed_night
     id: panel_armed_night
   - platform: state
-    entity_id: ! input 'control_panel'
+    entity_id: !input 'control_panel'
     to: disarmed
     id: panel_disarmed
   - platform: state
@@ -527,13 +527,13 @@ action:
                             entity_id: !input 'control_panel'
                             state: arming
                           - condition: state
-                            entity_id: ! input 'control_panel'
+                            entity_id: !input 'control_panel'
                             state: armed_away
                             attribute: next_state
                         sequence:
                           - service: mqtt.publish
                             data:
-                              topic: ! input 'z2m_keypad_path_set'
+                              topic: !input 'z2m_keypad_path_set'
                               payload: |-
                                 {
                                  "arm_mode": 
