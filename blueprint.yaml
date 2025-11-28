@@ -221,7 +221,7 @@ action:
                         }
             default: []
           - choose:
-            default: ! input 'action_arming'
+            default: !input 'action_arming'
       - conditions:
           - condition: trigger
             id: panel_armed_away
@@ -269,7 +269,7 @@ action:
                   }
                 }
           - choose:
-            default: ! input 'action_armed_night'
+            default: !input 'action_armed_night'
       - conditions:
           - condition: trigger
             id: panel_disarmed
@@ -326,7 +326,7 @@ action:
                   - condition: template
                     value_template: >-
                       {{ trigger.payload_json.action_transaction != null and
-                      trigger.payload_json. action_code == pin_var }}
+                      trigger.payload_json.action_code == pin_var }}
                 sequence:
                   - service: mqtt.publish
                     data:
@@ -374,7 +374,7 @@ action:
                       trigger.payload_json.action_code == pin_var_cust4 }}
                 sequence:
                   - choose:
-                    default: ! input 'action_cust4'
+                    default: !input 'action_cust4'
           - choose:
               - conditions:
                   - condition: template
@@ -512,7 +512,7 @@ action:
                             state: armed_home
                             attribute: next_state
                         sequence:
-                          - service: mqtt. publish
+                          - service: mqtt.publish
                             data:
                               topic: !input 'z2m_keypad_path_set'
                               payload: |-
